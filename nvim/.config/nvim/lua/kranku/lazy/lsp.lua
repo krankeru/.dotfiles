@@ -1,21 +1,9 @@
-local root_files = {
-	".luarc.json",
-	".luarc.jsonc",
-	".luacheckrc",
-	".stylua.toml",
-	"stylua.toml",
-	"selene.toml",
-	"selene.yml",
-	".git",
-}
-
 return {
 	"neovim/nvim-lspconfig",
 	dependencies = {
 		"stevearc/conform.nvim",
 		"williamboman/mason.nvim",
 		"williamboman/mason-lspconfig.nvim",
-		"WhoIsSethDaniel/mason-tool-installer.nvim",
 		"hrsh7th/cmp-nvim-lsp",
 		"hrsh7th/cmp-buffer",
 		"hrsh7th/cmp-path",
@@ -45,7 +33,7 @@ return {
 			ensure_installed = {
 				"lua_ls",
 				"rust_analyzer",
-                "gopls",
+				"gopls",
 				"pyright",
 				"ts_ls",
 			},
@@ -86,16 +74,6 @@ return {
 					})
 				end,
 			},
-		})
-		require("mason-tool-installer").setup({
-			ensure_installed = {
-				"black",
-				"isort",
-				"prettier",
-				"stylua",
-			},
-			auto_update = true,
-			run_on_start = true,
 		})
 
 		local cmp_select = { behavior = cmp.SelectBehavior.Select }

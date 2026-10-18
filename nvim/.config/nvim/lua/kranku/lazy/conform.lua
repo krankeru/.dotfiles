@@ -7,8 +7,9 @@ return {
 				lua = { "stylua" },
 				go = { "gofmt" },
 				python = { "isort", "black" },
-				javascript = { "prettier", "eslint_d" },
+				javascript = { "prettier" },
 				typescript = { "prettier" },
+				json = { "prettier" },
 			},
 		})
 	end,

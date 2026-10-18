@@ -4,21 +4,21 @@
 
 hl.monitor({
     output   = "DP-2",
-    mode     = "preferred",
+    mode     = "2560x1440@143.96",
     position = "0x0",
     scale    = "auto",
 })
 
 hl.monitor({
-    output   = "HDMI-A-2",
-    mode     = "preferred",
+    output   = "DP-1",
+    mode     = "2560x1440@239.97",
     position = "2560x0",
     scale    = "auto",
 })
 
 -- Workspace to monitor assignment
 hl.workspace_rule({ workspace = 1, monitor = "DP-2" })
-hl.workspace_rule({ workspace = 2, monitor = "HDMI-A-2" })
+hl.workspace_rule({ workspace = 2, monitor = "DP-1" })
 
 
 ---------------------
@@ -36,6 +36,7 @@ local menu        = 'rofi -show drun -p "Search> "'
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
+    hl.exec_cmd("hyprpaper")
 end)
 
 
