@@ -1,26 +1,29 @@
 console_title_template = '{{ .Shell }} in {{ .Folder }}'
-version = 4
 final_space = true
 
 [palette]
-  black = '#313244'
-  blue = '#74c7ec'
-  green = '#a6e3a1'
-  mauve = '#bd93f9'
-  pink = '#ff79c6'
-  red = '#f38ba8'
-  white = '#E0DEF4'
-  yellow = '#f9e2af'
+  base = '#191724'
+  surface = '#1f1d2e'
+  overlay = '#26233a'
+  muted = '#6e6a86'
+  subtle = '#908caa'
+  text = '#e0def4'
+  love = '#eb6f92'
+  gold = '#f6c177'
+  rose = '#ebbcba'
+  pine = '#31748f'
+  foam = '#9ccfd8'
+  iris = '#c4a7e7'
 
 [secondary_prompt]
   template = '❯❯ '
-  foreground = 'p:green'
+  foreground = 'p:gold'
   background = 'transparent'
 
 [transient_prompt]
   template = '❯ '
   background = 'transparent'
-  foreground_templates = ['{{if gt .Code 0}}red{{end}}', '{{if eq .Code 0}}green{{end}}']
+  foreground_templates = ['{{if gt .Code 0}}p:love{{end}}', '{{if eq .Code 0}}p:foam{{end}}']
 
 [[blocks]]
   type = 'prompt'
@@ -29,39 +32,24 @@ final_space = true
 
   [[blocks.segments]]
     template = '{{.Icon}} '
-    foreground = 'p:black'
-    powerline_symbol = ''
-    background = 'p:white'
+    foreground = 'p:iris'
     type = 'os'
-    style = 'powerline'
-    leading_powerline_symbol = ''
+    style = 'plain'
 
   [[blocks.segments]]
-    template = '{{ if .SSHSession }} {{ end }}'
-    foreground = 'p:black'
-    powerline_symbol = ''
-    background = 'p:mauve'
-    type = 'session'
-    style = 'powerline'
-
-  [[blocks.segments]]
-    template = '  {{ .Path }} '
-    foreground = '#181825'
-    powerline_symbol = ''
-    background = 'p:mauve'
+    template = ' {{ .Path }} '
+    foreground = 'p:pine'
     type = 'path'
-    style = 'powerline'
+    style = 'plain'
 
     [blocks.segments.options]
       style = 'mixed'
 
   [[blocks.segments]]
-    trailing_diamond = ''
-    foreground = 'p:black'
-    background = 'p:green'
+    foreground = 'p:iris'
     type = 'git'
-    style = 'diamond'
-    background_templates = ['{{ if or (.Working.Changed) (.Staging.Changed) }}p:yellow{{ end }}', '{{ if and (gt .Ahead 0) (gt .Behind 0) }}p:red{{ end }}', '{{ if gt .Ahead 0 }}p:green{{ end }}', '{{ if gt .Behind 0 }}p:pink{{ end }}']
+    style = 'plain'
+    foreground_templates = ['{{ if or (.Working.Changed) (.Staging.Changed) }}p:gold{{ end }}', '{{ if and (gt .Ahead 0) (gt .Behind 0) }}p:love{{ end }}', '{{ if gt .Ahead 0 }}p:foam{{ end }}', '{{ if gt .Behind 0 }}p:rose{{ end }}']
     templates = [' {{ if .UpstreamURL }}{{ url .UpstreamIcon .UpstreamURL }} {{ end }}', '{{ .HEAD }} ', '{{ if gt .Behind 0 }} ⇣{{ .Behind }}{{ end }}', '{{ if gt .Ahead 0 }} ⇡{{ .Ahead }}{{ end }}', '{{if gt .StashCount 0}} *{{.StashCount}}{{end}}', '{{ if .Staging.Changed }} {{ .Staging.String }}{{ end }}', '{{ if .Working.Changed }} {{ .Working.String }}{{ end }}  ']
 
     [blocks.segments.options]
@@ -79,43 +67,7 @@ final_space = true
     background = 'transparent'
     type = 'text'
     style = 'plain'
-    foreground_templates = ['{{if gt .Code 0}}red{{end}}', '{{if eq .Code 0}}green{{end}}']
-
-[[blocks]]
-  type = 'rprompt'
-
-  [[blocks.segments]]
-    template = ' '
-    foreground = 'p:green'
-    background = 'transparent'
-    type = 'node'
-    style = 'plain'
-
-    [blocks.segments.options]
-      display_mode = 'files'
-      fetch_version = true
-
-  [[blocks.segments]]
-    template = ' '
-    foreground = 'p:yellow'
-    background = 'transparent'
-    type = 'python'
-    style = 'plain'
-
-    [blocks.segments.options]
-      display_mode = 'files'
-      fetch_version = true
-
-  [[blocks.segments]]
-    template = ' '
-    foreground = 'p:blue'
-    background = 'transparent'
-    type = 'lua'
-    style = 'plain'
-
-    [blocks.segments.options]
-      display_mode = 'files'
-      fetch_version = true
+    foreground_templates = ['{{if gt .Code 0}}p:love{{end}}', '{{if eq .Code 0}}p:foam{{end}}']
 
 [[blocks]]
   type = 'prompt'

@@ -1,7 +1,7 @@
 alias vim="nvim"
 VIM="nvim"
 alias clip="wl-copy"
-alias upd="sudo pacman -Syu --noconfirm ; yay -Syyu ; flatpak update -y"
+alias upd="sudo pacman -Syu --noconfirm ; yay -Syyu"
 alias glo="git log --oneline"
 alias sla="git shortlog -s -n --all --no-merges"
 alias oops="git reset --soft HEAD~1"

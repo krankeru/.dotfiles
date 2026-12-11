@@ -27,6 +27,19 @@ return {
 			cmp_lsp.default_capabilities()
 		)
 
+		vim.lsp.config("*", { capabilities = capabilities })
+
+		vim.lsp.config("lua_ls", {
+			settings = {
+				Lua = {
+					format = {
+						enable = true,
+						defaultConfig = { indent_style = "space", indent_size = "2" },
+					},
+				},
+			},
+		})
+
 		require("fidget").setup({})
 		require("mason").setup()
 		require("mason-lspconfig").setup({
@@ -35,44 +48,7 @@ return {
 				"rust_analyzer",
 				"gopls",
 				"pyright",
-				"ts_ls",
-			},
-			handlers = {
-				function(server_name) -- default handler (optional)
-					require("lspconfig")[server_name].setup({
-						capabilities = capabilities,
-					})
-				end,
-
-				zls = function()
-					local lspconfig = require("lspconfig")
-					lspconfig.zls.setup({
-						root_dir = lspconfig.util.root_pattern(".git", "build.zig", "zls.json"),
-						settings = {
-							zls = {
-								enable_inlay_hints = true,
-								enable_snippets = true,
-								warn_style = true,
-							},
-						},
-					})
-					vim.g.zig_fmt_parse_errors = 0
-					vim.g.zig_fmt_autosave = 0
-				end,
-				["lua_ls"] = function()
-					local lspconfig = require("lspconfig")
-					lspconfig.lua_ls.setup({
-						capabilities = capabilities,
-						settings = {
-							Lua = {
-								format = {
-									enable = true,
-									defaultConfig = { indent_style = "space", indent_size = "2" },
-								},
-							},
-						},
-					})
-				end,
+				"vtsls",
 			},
 		})
 
@@ -92,14 +68,13 @@ return {
 			}),
 			sources = cmp.config.sources({
 				{ name = "nvim_lsp" },
-				{ name = "luasnip" }, -- For luasnip users.
+				{ name = "luasnip" },
 			}, {
 				{ name = "buffer" },
 			}),
 		})
 
 		vim.diagnostic.config({
-			-- update_in_insert = true,
 			float = {
 				focusable = false,
 				style = "minimal",

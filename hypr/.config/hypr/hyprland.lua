@@ -14,6 +14,7 @@ hl.monitor({
     mode     = "2560x1440@239.97",
     position = "2560x0",
     scale    = "auto",
+    supports_hdr = -1,
 })
 
 -- Workspace to monitor assignment
@@ -127,7 +128,7 @@ hl.config({ dwindle = { preserve_split = true } })
 hl.config({
     misc = {
         force_default_wallpaper = -1,
-        disable_hyprland_logo   = false,
+        disable_hyprland_logo   = true,
     }
 })
 
@@ -141,6 +142,7 @@ hl.config({
         kb_layout = "us",
         follow_mouse = 1,
         sensitivity = 0,
+        kb_options = "compose:ralt",
 
         touchpad = {
             natural_scroll = false,
